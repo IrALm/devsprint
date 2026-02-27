@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-white/10;
+  }
+
+  body {
+    @apply bg-[#0f1520] text-slate-100 font-sans antialiased;
+  }
+
+  :root {
+    --sidebar-width: 260px;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-white/20;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10;
+  }
+
+  .card {
+    @apply bg-[#161b27] border border-white/10 rounded-xl;
+  }
+
+  .btn-primary {
+    @apply bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-4 py-2 rounded-lg 
+           transition-all duration-150 active:scale-95 text-sm;
+  }
+
+  .btn-ghost {
+    @apply hover:bg-white/5 text-slate-400 hover:text-slate-200 font-medium px-3 py-2 rounded-lg 
+           transition-all duration-150 text-sm;
+  }
+
+  .btn-danger {
+    @apply bg-red-500/10 hover:bg-red-500/20 text-red-400 font-medium px-3 py-2 rounded-lg 
+           transition-all duration-150 text-sm;
+  }
+
+  .input {
+    @apply bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-100 
+           placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 
+           focus:border-indigo-500/50 transition-all w-full;
+  }
+
+  .badge-feature {
+    @apply bg-blue-500/15 text-blue-400 border border-blue-500/20 text-xs px-2 py-0.5 rounded-md font-medium;
+  }
+
+  .badge-bug {
+    @apply bg-red-500/15 text-red-400 border border-red-500/20 text-xs px-2 py-0.5 rounded-md font-medium;
+  }
+
+  .badge-refactor {
+    @apply bg-violet-500/15 text-violet-400 border border-violet-500/20 text-xs px-2 py-0.5 rounded-md font-medium;
+  }
+
+  .kanban-column {
+    @apply flex flex-col bg-[#0a0e17] rounded-xl border border-white/5 min-h-[500px];
+  }
+
+  .ticket-card {
+    @apply card p-4 cursor-grab active:cursor-grabbing hover:border-white/20 
+           transition-all duration-150 hover:shadow-lg hover:shadow-black/20 animate-fade-in;
+  }
+
+  .ticket-card.dragging {
+    @apply opacity-50 scale-105 rotate-1;
+  }
+
+  .drop-target {
+    @apply border-indigo-500/50 bg-indigo-500/5;
+  }
+}
+
+/* Light mode overrides */
+.light body {
+  @apply bg-slate-50 text-slate-900;
+}
+
+.light .card {
+  @apply bg-white border-slate-200;
+}
+
+.light .kanban-column {
+  @apply bg-slate-100 border-slate-200;
+}
+
+.light .ticket-card {
+  @apply bg-white border-slate-200 hover:border-slate-300;
+}
+
+.light .input {
+  @apply bg-white border-slate-200 text-slate-900 placeholder:text-slate-400;
+}

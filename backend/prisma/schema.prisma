@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Sprint {
+  id        String    @id @default(uuid())
+  name      String
+  startDate DateTime?
+  endDate   DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  tickets   Ticket[]
+}
+
+model Ticket {
+  id          String       @id @default(uuid())
+  title       String
+  description String       @default("")
+  type        TicketType   @default(feature)
+  status      TicketStatus @default(backlog)
+  storyPoints Int          @default(1)
+  order       Int          @default(0)
+  sprintId    String
+  sprint      Sprint       @relation(fields: [sprintId], references: [id], onDelete: Cascade)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+enum TicketType {
+  feature
+  bug
+  refactor
+}
+
+enum TicketStatus {
+  backlog
+  in_progress
+  done
+}
